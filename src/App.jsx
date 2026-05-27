@@ -3,66 +3,258 @@ import { useState } from "react";
 
 function App() {
 
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
   const [activePage, setActivePage] = useState("dashboard");
-  const [showRewards, setShowRewards] = useState(false);
+
+  const [selectedCard, setSelectedCard] = useState(null);
+
+  const [showRecommendation, setShowRecommendation] = useState(false);
+
+  const [showMoreShopping, setShowMoreShopping] = useState(false);
+
   const [message, setMessage] = useState("");
 
-const [chatMessages, setChatMessages] = useState([
-  {
-    type: "bot",
-    text: "🌱 Hello! I’m EcoPulse AI. Ask me anything about sustainability!"
-  }
-]);
+  const [email, setEmail] = useState("");
 
-const handleSend = () => {
+  const [password, setPassword] = useState("");
 
-  if (message.trim() === "") return;
+  const [chatMessages, setChatMessages] = useState([
+    {
+      type: "bot",
+      text:
+        "🌱 Welcome to EcoPulse AI Assistant. Ask me anything about sustainability."
+    }
+  ]);
 
-  const userMessage = {
-    type: "user",
-    text: message
+  const aiResponses = {
+
+    travel:
+      "🚆 Metro and trains reduce emissions by 68% while remaining affordable and fast.",
+
+    plastic:
+      "♻ Reusable products can save over 200 plastic bottles yearly.",
+
+    food:
+      "🥗 Plant-based and local foods create significantly lower emissions.",
+
+    shopping:
+      "🛍 EcoPulse recommends biodegradable and reusable products.",
+
+    climate:
+      "🌍 Climate change can be reduced through sustainable transportation and clean energy.",
+
+    electricity:
+      "⚡ LED lighting and efficient appliances reduce electricity usage.",
+
+    water:
+      "💧 Smart water usage conserves thousands of liters yearly.",
+
+    default:
+      "🌱 EcoPulse AI recommends balancing sustainability and convenience intelligently."
   };
 
-  let botReply = "";
+  const handleSend = () => {
 
-  if (message.toLowerCase().includes("plastic")) {
+    if (message.trim() === "") return;
 
-    botReply =
-      "♻ Try reusable bottles, cloth bags and bamboo products.";
+    const userMessage = {
+      type: "user",
+      text: message
+    };
 
-  } else if (message.toLowerCase().includes("travel")) {
+    let lower = message.toLowerCase();
 
-    botReply =
-      "🚆 Trains and buses are more eco-friendly than flights.";
+    let botReply = aiResponses.default;
 
-  } else if (message.toLowerCase().includes("food")) {
+    Object.keys(aiResponses).forEach((key) => {
 
-    botReply =
-      "🥗 Plant-based and local foods have lower carbon impact.";
+      if (lower.includes(key)) {
+        botReply = aiResponses[key];
+      }
 
-  } else if (message.toLowerCase().includes("shopping")) {
+    });
 
-    botReply =
-      "🛍 Choose reusable and biodegradable products whenever possible.";
+    const botMessage = {
+      type: "bot",
+      text: botReply
+    };
 
-  } else {
+    setChatMessages([
+      ...chatMessages,
+      userMessage,
+      botMessage
+    ]);
 
-    botReply =
-      "🌍 EcoPulse AI recommends sustainable choices for a greener future!";
-  }
-
-  const botMessage = {
-    type: "bot",
-    text: botReply
+    setMessage("");
   };
 
-  setChatMessages([...chatMessages, userMessage, botMessage]);
+  const sections = {
 
-  setMessage("");
-};
+    travel: [
+
+      {
+        title: "Metro",
+        value: "68% Greener",
+        icon: "🚆",
+        info:
+          "Metro reduces traffic emissions significantly."
+      },
+
+      {
+        title: "Bicycle",
+        value: "0 CO₂",
+        icon: "🚲",
+        info:
+          "Zero-emission transportation."
+      },
+
+      {
+        title: "Electric Cab",
+        value: "Low Impact",
+        icon: "🚕",
+        info:
+          "Electric mobility reduces pollution."
+      }
+
+    ],
+
+    food: [
+
+      {
+        title: "Organic Bowl",
+        value: "Eco 92",
+        icon: "🥗",
+        info:
+          "Organic meals reduce environmental impact."
+      },
+
+      {
+        title: "Plant Protein",
+        value: "Low Carbon",
+        icon: "🌿",
+        info:
+          "Plant proteins produce lower emissions."
+      },
+
+      {
+        title: "Local Produce",
+        value: "Fresh",
+        icon: "🍅",
+        info:
+          "Local foods reduce transport emissions."
+      }
+
+    ],
+
+    shopping: [
+
+      {
+        title: "Reusable Bottle",
+        value: "Eco 95",
+        icon: "🍼",
+        info:
+          "Reusable products reduce plastic waste."
+      },
+
+      {
+        title: "Organic Fashion",
+        value: "Low Waste",
+        icon: "👕",
+        info:
+          "Sustainable fashion lowers impact."
+      },
+
+      {
+        title: "Bamboo Kit",
+        value: "Plastic Free",
+        icon: "🪥",
+        info:
+          "Biodegradable alternatives eliminate waste."
+      }
+
+    ]
+
+  };
+
+  if (!isLoggedIn) {
+
+    return (
+
+      <div className="login-page">
+
+        <div className="login-blob blobA"></div>
+        <div className="login-blob blobB"></div>
+        <div className="login-blob blobC"></div>
+
+        <div className="login-card">
+
+          <h1>
+            EcoPulse AI
+          </h1>
+
+          <p>
+            Smart Sustainable Decision Intelligence
+          </p>
+
+          <input
+            type="email"
+            placeholder="Enter Email"
+            value={email}
+            onChange={(e) =>
+              setEmail(e.target.value)
+            }
+          />
+
+          <input
+            type="password"
+            placeholder="Enter Password"
+            value={password}
+            onChange={(e) =>
+              setPassword(e.target.value)
+            }
+          />
+
+          <div className="forgot">
+            Forgot Password?
+          </div>
+
+          <button
+            className="login-btn"
+            onClick={() => setIsLoggedIn(true)}
+          >
+            Login
+          </button>
+
+          <button
+            className="google-btn"
+            onClick={() => setIsLoggedIn(true)}
+          >
+            Continue with Google
+          </button>
+
+          <div className="signup-text">
+            Don't have an account?
+            <span>
+              Sign Up
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+    );
+
+  }
+
   return (
 
     <div className="app">
+
+      <div className="blob blob1"></div>
+      <div className="blob blob2"></div>
+      <div className="blob blob3"></div>
 
       {/* SIDEBAR */}
 
@@ -79,7 +271,7 @@ const handleSend = () => {
           </button>
 
           <button onClick={() => setActivePage("travel")}>
-            ✈️ Travel
+            🚆 Travel
           </button>
 
           <button onClick={() => setActivePage("food")}>
@@ -90,1121 +282,554 @@ const handleSend = () => {
             🛍 Shopping
           </button>
 
-          <button
-            onClick={() => {
-              setActivePage("rewards");
-              setShowRewards(false);
-            }}
-          >
+          <button onClick={() => setActivePage("rewards")}>
             🏆 Rewards
           </button>
-         <button onClick={() => setActivePage("assistant")}>
-  🤖 AI Assistant
-</button>
+
+          <button onClick={() => setActivePage("assistant")}>
+            🤖 AI Assistant
+          </button>
+
         </div>
 
       </div>
 
       {/* MAIN */}
 
-      <div className="main-content">
+      <div className="main">
 
-        {/* ================= DASHBOARD ================= */}
+        {/* DASHBOARD */}
 
         {activePage === "dashboard" && (
 
           <>
 
-            <h1 className="dashboard-title">
-              Dashboard
-            </h1>
-
-            <div className="stats">
-
-              <p>🌱 Eco Score: 72</p>
-
-              <p>🪙 Eco Coins: 1,250</p>
-
-              <p>🌳 Trees Protected: 3</p>
-
-            </div>
-
-            <div className="trend-card">
-
-              <div className="trend-header">
-
-                <div>
-
-                  <h2>ECO SCORE TREND</h2>
-
-                  <p>Your progress over time</p>
-
-                </div>
-
-                <div className="month-box">
-
-                  <h3>This Month</h3>
-
-                  <span>72 🍃</span>
-
-                  <p>+8 from last month</p>
-
-                </div>
-
-              </div>
-
-              <div className="graph">
-
-                <div className="line"></div>
-
-                <div className="dot dot1"></div>
-                <div className="dot dot2"></div>
-                <div className="dot dot3"></div>
-                <div className="dot dot4"></div>
-                <div className="dot dot5"></div>
-                <div className="dot dot6"></div>
-
-                <div className="months">
-
-                  <span>Apr</span>
-                  <span>May</span>
-                  <span>Jun</span>
-                  <span>Jul</span>
-                  <span>Aug</span>
-                  <span>Sep</span>
-
-                </div>
-
-              </div>
-
-            </div>
-
-          </>
-
-        )}
-
-        {/* ================= TRAVEL ================= */}
-
-        {activePage === "travel" && (
-
-          <div className="travel-card">
-
-            <div className="travel-header">
-
-              <div>
-
-                <h2>✈️ TRAVEL</h2>
-
-                <p>Choose low-impact ways to go</p>
-
-              </div>
-
-              <div className="travel-logo">
-                🌿
-              </div>
-
-            </div>
-
-            <div className="transport-tabs">
-
-              <button>🚕 Cab</button>
-              <button>✈️ Flight</button>
-              <button>🚆 Train</button>
-              <button>🚌 Bus</button>
-              <button>🚲 Bicycle</button>
-
-            </div>
-
-            <div className="travel-option">
-
-              <div className="travel-top">
-
-                <span>🚆 Train</span>
-
-                <span>12 kg CO₂</span>
-
-              </div>
-
-              <div className="progress-bar">
-                <div className="progress green"></div>
-              </div>
-
-              <p className="best-choice">
-                Best choice 🍃
-              </p>
-
-            </div>
-
-            <div className="travel-option">
-
-              <div className="travel-top">
-
-                <span>🚌 Bus</span>
-
-                <span>18 kg CO₂</span>
-
-              </div>
-
-              <div className="progress-bar">
-                <div className="progress lightgreen"></div>
-              </div>
-
-            </div>
-
-            <div className="travel-option">
-
-              <div className="travel-top">
-
-                <span>🚕 Cab</span>
-
-                <span>42 kg CO₂</span>
-
-              </div>
-
-              <div className="progress-bar">
-                <div className="progress orange"></div>
-              </div>
-
-            </div>
-
-            <div className="travel-option">
-
-              <div className="travel-top">
-
-                <span>✈️ Flight</span>
-
-                <span>320 kg CO₂</span>
-
-              </div>
-
-              <div className="progress-bar">
-                <div className="progress red"></div>
-              </div>
-
-            </div>
-
-            <div className="ai-tip">
-
-              🌱 AI Tip:
-              Taking the train saves you
-              30 kg CO₂ compared to driving!
-
-            </div>
-
-          </div>
-
-        )}
-
-        {/* ================= FOOD ================= */}
-
-        {activePage === "food" && (
-
-          <div className="food-card">
-
-            <div className="food-header">
-
-              <div>
-
-                <h2>
-                  🛒 AI FOOD SHOPPING ASSISTANT
-                </h2>
-
-                <p>
-                  Smart picks for you and the planet
-                </p>
-
-              </div>
-
-            </div>
-
-            <div className="delivery-buttons">
-
-              <button>🌱 Eco Delivery</button>
-
-              <button>⚡ Fast Delivery</button>
-
-              <button>🚴 Bicycle Delivery</button>
-
-            </div>
-
-            <div className="food-item">
-
-              <img
-                src="https://cdn-icons-png.flaticon.com/512/3082/3082037.png"
-                alt=""
-              />
-
-              <div className="food-info">
-
-                <h3>Organic Oats</h3>
-
-                <p>
-                  Local • Organic • Low Impact
-                </p>
-
-              </div>
-
-              <div className="eco-score">
-                <span>88 🍃</span>
-              </div>
-
-            </div>
-
-            <div className="food-item">
-
-              <img
-                src="https://cdn-icons-png.flaticon.com/512/590/590685.png"
-                alt=""
-              />
-
-              <div className="food-info">
-
-                <h3>Cherry Tomatoes</h3>
-
-                <p>
-                  Local • Seasonal
-                </p>
-
-              </div>
-
-              <div className="eco-score">
-                <span>85 🍃</span>
-              </div>
-
-            </div>
-
-            <div className="food-item">
-
-              <img
-                src="https://cdn-icons-png.flaticon.com/512/3050/3050158.png"
-                alt=""
-              />
-
-              <div className="food-info">
-
-                <h3>Oat Milk</h3>
-
-                <p>
-                  Plant-based • Low Impact
-                </p>
-
-              </div>
-
-              <div className="eco-score">
-                <span>82 🍃</span>
-              </div>
-
-            </div>
-
-            <div className="basket-impact">
-
-              🌍 Basket Impact:
-              <span> Low</span>
-
-              <p>
-                You're making a great eco-friendly choice!
-              </p>
-
-            </div>
-
-          </div>
-
-        )}
-
-        {/* ================= SHOPPING ================= */}
-
-        {activePage === "shopping" && (
-
-          <div className="shopping-page">
-
-            <div className="shopping-header-new">
+            <div className="hero-section">
 
               <div>
 
                 <h1>
-                  🛍 AI SMART SHOPPING
+                  AI Sustainability Dashboard
                 </h1>
 
                 <p>
-                  Eco-friendly products picked by AI
+                  Real-time eco intelligence and sustainability analytics.
                 </p>
 
               </div>
 
-              <div className="leaf-icon">
-                🌿
+              <button
+                className="hero-btn"
+                onClick={() =>
+                  setShowRecommendation(true)
+                }
+              >
+                ⚡ AI Recommendation
+              </button>
+
+            </div>
+
+            <div className="chart-grid">
+
+              <div className="chart-card">
+
+                <h2>
+                  🌍 Carbon Reduction
+                </h2>
+
+                <div className="bar-group">
+
+                  <div className="bar blue"></div>
+                  <div className="bar purple"></div>
+                  <div className="bar pink"></div>
+                  <div className="bar cyan"></div>
+
+                </div>
+
+              </div>
+
+              <div className="chart-card">
+
+                <h2>
+                  ⚡ Sustainability Progress
+                </h2>
+
+                <div className="circle-progress">
+
+                  <div className="circle-inner">
+                    82%
+                  </div>
+
+                </div>
+
               </div>
 
             </div>
 
-            <div className="category-buttons">
+            <div className="dashboard-stats">
 
-              <button>👕 Fashion</button>
-
-              <button>💻 Electronics</button>
-
-              <button>🧴 Beauty</button>
-
-              <button>🏠 Home</button>
-
-            </div>
-
-            <div className="shopping-product">
-
-              <div className="shopping-left-side">
-
-                <div className="shopping-image">
-                  🍼
-                </div>
-
-                <div className="shopping-product-info">
-
-                  <h2>Reusable Water Bottle</h2>
-
-                  <p>
-                    Stainless steel • Eco friendly • Reusable
-                  </p>
-
-                </div>
-
+              <div className="stat-box">
+                <h2>🔥 87%</h2>
+                <p>Energy Optimization</p>
               </div>
 
-              <div className="eco-box">
-                92 🍃
+              <div className="stat-box">
+                <h2>🌍 124kg</h2>
+                <p>Carbon Reduction</p>
+              </div>
+
+              <div className="stat-box">
+                <h2>⚡ 58</h2>
+                <p>Smart AI Decisions</p>
+              </div>
+
+              <div className="stat-box">
+                <h2>🌱 92</h2>
+                <p>Sustainability Score</p>
               </div>
 
             </div>
-
-            <div className="shopping-product">
-
-              <div className="shopping-left-side">
-
-                <div className="shopping-image">
-                  👕
-                </div>
-
-                <div className="shopping-product-info">
-
-                  <h2>Organic Cotton T-Shirt</h2>
-
-                  <p>
-                    Sustainable fabric • Low carbon footprint
-                  </p>
-
-                </div>
-
-              </div>
-
-              <div className="eco-box">
-                88 🍃
-              </div>
-
-            </div>
-
-            <div className="shopping-product">
-
-              <div className="shopping-left-side">
-
-                <div className="shopping-image">
-                  🪥
-                </div>
-
-                <div className="shopping-product-info">
-
-                  <h2>Bamboo Toothbrush</h2>
-
-                  <p>
-                    Biodegradable • Plastic free
-                  </p>
-
-                </div>
-
-              </div>
-
-              <div className="eco-box">
-                95 🍃
-              </div>
-
-            </div>
-
-            <div className="shopping-ai-box">
-
-              🤖 AI Recommendation:
-              Choose reusable products to reduce yearly
-              plastic waste by 70%.
-
-            </div>
-
-          </div>
-
-        )}
-
-        {/* ================= REWARDS ================= */}
-
-        {activePage === "rewards" && (
-
-          <>
-
-            {!showRewards && (
-
-              <div className="rewards-home">
-
-                <div className="rewards-home-left">
-
-                  <div className="big-gift">
-                    🎁
-                  </div>
-
-                  <h1>
-                    Good choices
-                    deserve great
-                    rewards.
-                  </h1>
-
-                  <p>
-                    Earn points for every sustainable
-                    choice and redeem them for exciting
-                    rewards.
-                  </p>
-
-                  <button
-                    className="explore-btn"
-                    onClick={() => setShowRewards(true)}
-                  >
-                    Explore Rewards
-                  </button>
-
-                </div>
-
-                {/* RIGHT SIDE */}
-
-                <div className="rewards-preview">
-
-                  <div className="floating-card preview1">
-
-                    <div className="preview-icon">
-                      🌱
-                    </div>
-
-                    <div>
-
-                      <h3>Eco Actions</h3>
-
-                      <p>
-                        Complete eco challenges
-                      </p>
-
-                    </div>
-
-                  </div>
-
-                  <div className="floating-card preview2">
-
-                    <div className="preview-icon">
-                      🛍
-                    </div>
-
-                    <div>
-
-                      <h3>Shop Sustainable</h3>
-
-                      <p>
-                        Earn points while shopping
-                      </p>
-
-                    </div>
-
-                  </div>
-
-                  <div className="floating-card preview3">
-
-                    <div className="preview-icon">
-                      🌍
-                    </div>
-
-                    <div>
-
-                      <h3>Save The Planet</h3>
-
-                      <p>
-                        Reduce carbon footprint
-                      </p>
-
-                    </div>
-
-                  </div>
-
-                </div>
-
-              </div>
-
-            )}
-
-            {showRewards && (
-
-              <div className="rewards-page">
-
-                <div className="rewards-header">
-
-                  <div className="rewards-title">
-
-                    <div className="gift-icon">
-                      🎁
-                    </div>
-
-                    <div>
-
-                      <h1>Rewards</h1>
-
-                      <p>
-                        Earn points, unlock rewards,
-                        make a bigger impact
-                      </p>
-
-                    </div>
-
-                  </div>
-
-                  <button
-                    className="close-rewards"
-                    onClick={() => setShowRewards(false)}
-                  >
-                    ✕
-                  </button>
-
-                </div>
-
-                <div className="rewards-main-grid">
-
-                  {/* LEFT */}
-
-                  <div className="rewards-left">
-
-                    <div className="rewards-top-grid">
-
-                      <div className="reward-box">
-
-                        <h3>Your Points</h3>
-
-                        <h1>1250 🍃</h1>
-
-                        <p>
-                          Keep shopping sustainably
-                          to earn more!
-                        </p>
-
-                      </div>
-
-                      <div className="reward-box">
-
-                        <h3>Next Milestone</h3>
-
-                        <h2>1750 points</h2>
-
-                        <div className="milestone-bar">
-
-                          <div className="milestone-progress"></div>
-
-                        </div>
-
-                        <p>
-                          500 points to go!
-                        </p>
-
-                      </div>
-
-                    </div>
-
-                    {/* EARN */}
-
-                    <div className="earn-section">
-
-                      <h2>
-                        Ways to Earn Points
-                      </h2>
-
-                      <div className="earn-grid">
-
-                        <div className="earn-card">
-
-                          <div className="earn-icon">
-                            🛍
-                          </div>
-
-                          <h3>
-                            Shop Sustainable
-                          </h3>
-
-                          <p>
-                            10 points per purchase
-                          </p>
-
-                          <button>
-                            Earn
-                          </button>
-
-                        </div>
-
-                        <div className="earn-card">
-
-                          <div className="earn-icon">
-                            🍃
-                          </div>
-
-                          <h3>
-                            Eco Actions
-                          </h3>
-
-                          <p>
-                            Complete eco challenges
-                          </p>
-
-                          <button>
-                            Earn
-                          </button>
-
-                        </div>
-
-                        <div className="earn-card">
-
-                          <div className="earn-icon">
-                            ✍️
-                          </div>
-
-                          <h3>
-                            Write Review
-                          </h3>
-
-                          <p>
-                            Share your experience
-                          </p>
-
-                          <button>
-                            50 Points
-                          </button>
-
-                        </div>
-
-                        <div className="earn-card">
-
-                          <div className="earn-icon">
-                            👥
-                          </div>
-
-                          <h3>
-                            Refer Friend
-                          </h3>
-
-                          <p>
-                            Invite your friends
-                          </p>
-
-                          <button>
-                            200 Points
-                          </button>
-
-                        </div>
-
-                      </div>
-
-                    </div>
-
-                    {/* REDEEM */}
-
-                    <div className="redeem-section">
-
-                      <div className="redeem-top">
-
-                        <h2>
-                          Redeem Your Points
-                        </h2>
-
-                        <button>
-                          View All →
-                        </button>
-
-                      </div>
-
-                      <div className="redeem-grid">
-
-                        <div className="redeem-card">
-
-                          <div className="redeem-img">
-                            🏷
-                          </div>
-
-                          <h3>$5 Coupon</h3>
-
-                          <p>500 points</p>
-
-                          <button>
-                            Redeem
-                          </button>
-
-                        </div>
-
-                        <div className="redeem-card">
-
-                          <div className="redeem-img">
-                            🍃
-                          </div>
-
-                          <h3>$10 Coupon</h3>
-
-                          <p>1000 points</p>
-
-                          <button>
-                            Redeem
-                          </button>
-
-                        </div>
-
-                        <div className="redeem-card">
-
-                          <div className="redeem-img">
-                            👜
-                          </div>
-
-                          <h3>Eco Tote Bag</h3>
-
-                          <p>1500 points</p>
-
-                          <button>
-                            Redeem
-                          </button>
-
-                        </div>
-
-                        <div className="redeem-card">
-
-                          <div className="redeem-img">
-                            🌱
-                          </div>
-
-                          <h3>Plant A Tree</h3>
-
-                          <p>2000 points</p>
-
-                          <button>
-                            Redeem
-                          </button>
-
-                        </div>
-
-                      </div>
-
-                    </div>
-
-                  </div>
-
-                  {/* RIGHT */}
-
-                  <div className="rewards-right">
-
-                    <div className="impact-card">
-
-                      <h2>
-                        🌿 Your Impact
-                      </h2>
-
-                      <div className="impact-line">
-                        <span>CO₂ Saved</span>
-                        <span>12.5 kg</span>
-                      </div>
-
-                      <div className="impact-line">
-                        <span>Plastic Avoided</span>
-                        <span>8 pieces</span>
-                      </div>
-
-                      <div className="impact-line">
-                        <span>Trees Supported</span>
-                        <span>2</span>
-                      </div>
-
-                    </div>
-
-                    {/* ACTIVITY */}
-
-                    <div className="activity-card">
-
-                      <h2>
-                        Rewards Activity
-                      </h2>
-
-                      <div className="activity-item">
-
-                        <h3>+150</h3>
-
-                        <p>
-                          Completed Sustainable
-                          Shopper challenge
-                        </p>
-
-                      </div>
-
-                      <div className="activity-item">
-
-                        <h3>+200</h3>
-
-                        <p>
-                          Referred a friend
-                        </p>
-
-                      </div>
-
-                      <div className="activity-item">
-
-                        <h3>-500</h3>
-
-                        <p>
-                          Redeemed $5 Coupon
-                        </p>
-
-                      </div>
-
-                    </div>
-
-                  </div>
-
-                </div>
-
-              </div>
-
-            )}
 
           </>
 
         )}
-        {/* ================= AI ASSISTANT ================= */}
 
-{activePage === "assistant" && (
+        {/* TRAVEL / FOOD / SHOPPING */}
 
-  <div className="assistant-page">
+        {(activePage === "travel" ||
+          activePage === "food" ||
+          activePage === "shopping") && (
 
-    <div className="assistant-top">
+          <>
 
-      {/* LEFT SIDE */}
+            <div className="hero-section">
 
-      <div className="assistant-left">
+              <div>
 
-        {/* HERO SECTION */}
+                <h1>
 
-        <div className="assistant-hero">
+                  {activePage === "travel" &&
+                    "Smart Travel Intelligence"}
 
-          <div className="assistant-content">
+                  {activePage === "food" &&
+                    "AI Food Intelligence"}
 
-            <h1>Hi there! 👋</h1>
+                  {activePage === "shopping" &&
+                    "Smart Sustainable Shopping"}
 
-            <h2>I’m Eco Pulse AI</h2>
-
-            <p>
-              Ask me anything about eco-friendly products,
-              sustainable living tips, or help with shopping.
-            </p>
-
-            <div className="assistant-tags">
-
-              <span>🧠 Smart</span>
-              <span>🌱 Eco-Friendly</span>
-              <span>💚 Helpful</span>
-              <span>🎧 Always Here</span>
-
-            </div>
-
-          </div>
-
-          <div className="robot-side">
-
-            <img
-              src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png"
-              alt="robot"
-            />
-
-          </div>
-
-        </div>
-
-        {/* TRY ASKING */}
-
-        <div className="try-box">
-
-          <h2>Try asking me about</h2>
-
-          <div className="try-grid">
-
-            <div className="try-card">
-              <div className="try-icon">🛍</div>
-              <p>Best eco-friendly products</p>
-            </div>
-
-            <div className="try-card">
-              <div className="try-icon">💡</div>
-              <p>Reduce plastic at home</p>
-            </div>
-
-            <div className="try-card">
-              <div className="try-icon">🌍</div>
-              <p>Sustainable lifestyle tips</p>
-            </div>
-
-            <div className="try-card">
-              <div className="try-icon">🌱</div>
-              <p>Biodegradable products</p>
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* CHAT SECTION */}
-
-        <div className="assistant-chat">
-
-          <div className="assistant-bot-msg">
-            🤖 I’m here to help you make greener choices 🌍
-          </div>
-
-          <div className="chat-messages">
-
-            {chatMessages.map((msg, index) => (
-
-              <div
-                key={index}
-                className={
-                  msg.type === "user"
-                    ? "user-message"
-                    : "bot-message"
-                }
-              >
-
-                {msg.text}
+                </h1>
 
               </div>
 
-            ))}
+            </div>
+
+            <div className="card-grid">
+
+              {sections[activePage].map((card, index) => (
+
+                <div
+                  className="premium-card"
+                  key={index}
+                >
+
+                  <div className="card-icon">
+                    {card.icon}
+                  </div>
+
+                  <h2>{card.title}</h2>
+
+                  <h3>{card.value}</h3>
+
+                  <p>
+                    {card.info}
+                  </p>
+
+                  <button
+                    className="card-btn"
+                    onClick={() =>
+                      setSelectedCard(card)
+                    }
+                  >
+                    Explore More →
+                  </button>
+
+                </div>
+
+              ))}
+
+            </div>
+
+          </>
+
+        )}
+
+        {/* REWARDS */}
+
+        {activePage === "rewards" && (
+
+          <div className="rewards-page">
+
+            <div className="hero-section">
+
+              <div>
+
+                <h1>
+                  Eco Rewards
+                </h1>
+
+                <p>
+                  Earn rewards and badges for sustainable actions.
+                </p>
+
+              </div>
+
+            </div>
+
+            <div className="rewards-grid">
+
+              <div className="reward-card">
+
+                <h2>
+                  🌱 Eco Points
+                </h2>
+
+                <h1>
+                  12,580
+                </h1>
+
+                <div className="progress-bar">
+
+                  <div className="progress-fill"></div>
+
+                </div>
+
+                <p>
+                  82% to next level
+                </p>
+
+              </div>
+
+              <div className="reward-card">
+
+                <h2>
+                  🌍 CO₂ Saved
+                </h2>
+
+                <h1>
+                  124kg
+                </h1>
+
+                <p>
+                  Equivalent to planting 8 trees 🌳
+                </p>
+
+              </div>
+
+              <div className="reward-card">
+
+                <h2>
+                  🏆 Badges
+                </h2>
+
+                <h1>
+                  14
+                </h1>
+
+                <p>
+                  Green Traveler • Eco Shopper
+                </p>
+
+              </div>
+
+            </div>
+
+            {/* REWARD BOTTOM */}
+
+            <div className="reward-bottom-grid">
+
+              <div className="reward-large-card glow-card">
+
+                <h2>
+                  🔥 Weekly Eco Streak
+                </h2>
+
+                <div className="streak-number">
+                  27 Days
+                </div>
+
+                <p>
+                  You maintained sustainable habits continuously.
+                </p>
+
+                <div className="mini-stats">
+
+                  <div className="mini-box">
+                    🌱 240 Actions
+                  </div>
+
+                  <div className="mini-box">
+                    ⚡ 18 AI Tips
+                  </div>
+
+                  <div className="mini-box">
+                    🌍 34kg Saved
+                  </div>
+
+                </div>
+
+                <div className="animated-line">
+
+                  <div className="line-fill"></div>
+
+                </div>
+
+              </div>
+
+              <div className="reward-large-card glow-card">
+
+                <h2>
+                  🎁 Redeem Rewards
+                </h2>
+
+                <div className="reward-tags">
+
+                  <span
+                    onClick={() =>
+                      setSelectedCard({
+                        title:"Free Metro Pass",
+                        value:"Travel Reward",
+                        icon:"🚆",
+                        info:
+                        "Redeem eco points for unlimited metro access."
+                      })
+                    }
+                  >
+                    Free Metro Pass
+                  </span>
+
+                  <span
+                    onClick={() =>
+                      setSelectedCard({
+                        title:"Eco Bottle",
+                        value:"Reusable Product",
+                        icon:"🍼",
+                        info:
+                        "Reusable smart eco bottle."
+                      })
+                    }
+                  >
+                    Eco Bottle
+                  </span>
+
+                  <span
+                    onClick={() =>
+                      setSelectedCard({
+                        title:"Green Coupons",
+                        value:"Discount Reward",
+                        icon:"🎫",
+                        info:
+                        "Get sustainable shopping discounts."
+                      })
+                    }
+                  >
+                    Green Coupons
+                  </span>
+
+                  <span
+                    onClick={() =>
+                      setSelectedCard({
+                        title:"Tree Plantation",
+                        value:"Eco Mission",
+                        icon:"🌳",
+                        info:
+                        "EcoPulse plants trees using your reward points."
+                      })
+                    }
+                  >
+                    Tree Plantation
+                  </span>
+
+                </div>
+
+                <div className="reward-extra-grid">
+
+                  <div className="reward-small-card">
+                    🌍 Global Rank
+                    <h3>#142</h3>
+                  </div>
+
+                  <div className="reward-small-card">
+                    ⚡ AI Level
+                    <h3>Eco Pro</h3>
+                  </div>
+
+                  <div className="reward-small-card">
+                    🏆 Achievements
+                    <h3>27 Badges</h3>
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
 
           </div>
 
-          {/* QUICK BUTTONS */}
+        )}
 
-          <div className="assistant-buttons">
+        {/* AI ASSISTANT */}
 
-            <button>🛍 Product Recommendations</button>
+        {activePage === "assistant" && (
 
-            <button>🌿 Sustainable Tips</button>
+          <div className="assistant-page">
 
-            <button>⚖ Compare Products</button>
+            <div className="hero-section">
 
-            <button>🎧 Order Help</button>
+              <div>
+
+                <h1>
+                  EcoPulse AI Assistant
+                </h1>
+
+                <p>
+                  Intelligent sustainability chatbot powered by AI.
+                </p>
+
+              </div>
+
+            </div>
+
+            <div className="chat-container">
+
+              <div className="chat-box">
+
+                {chatMessages.map((msg, index) => (
+
+                  <div
+                    key={index}
+                    className={
+                      msg.type === "user"
+                        ? "user-message"
+                        : "bot-message"
+                    }
+                  >
+
+                    {msg.text}
+
+                  </div>
+
+                ))}
+
+              </div>
+
+              <div className="chat-input">
+
+                <input
+                  type="text"
+                  placeholder="Ask EcoPulse AI..."
+                  value={message}
+                  onChange={(e) =>
+                    setMessage(e.target.value)
+                  }
+
+                  onKeyDown={(e) => {
+
+                    if (e.key === "Enter") {
+                      handleSend();
+                    }
+
+                  }}
+                />
+
+                <button onClick={handleSend}>
+                  Send
+                </button>
+
+              </div>
+
+            </div>
 
           </div>
 
-          {/* INPUT */}
+        )}
 
-          <div className="assistant-input">
+        {/* POPUP */}
 
-            <input
-              type="text"
-              placeholder="Ask me anything..."
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-            />
+        {selectedCard && (
 
-            <button onClick={handleSend}>
-              ➤
-            </button>
+          <div className="popup-overlay">
 
-          </div>
+            <div className="popup-card">
 
-        </div>
+              <h1>
+                {selectedCard.icon}
+                {" "}
+                {selectedCard.title}
+              </h1>
 
-      </div>
+              <h2>
+                {selectedCard.value}
+              </h2>
 
-      {/* RIGHT SIDE */}
+              <p>
+                {selectedCard.info}
+              </p>
 
-      <div className="assistant-right">
+              <button
+                onClick={() =>
+                  setSelectedCard(null)
+                }
+              >
+                Close
+              </button>
 
-        {/* HELP CARD */}
-
-        <div className="help-card">
-
-          <h2>✨ What I can help with</h2>
-
-          <ul>
-
-            <li>🛍 Product recommendations</li>
-            <li>🌱 Sustainable living tips</li>
-            <li>♻ Eco-friendly alternatives</li>
-            <li>📦 Explain product benefits</li>
-            <li>🎧 Track orders & support</li>
-
-          </ul>
-
-        </div>
-
-        {/* DAILY TIP */}
-
-        <div className="tip-card">
-
-          <h2>💡 Daily Eco Tip 🌿</h2>
-
-          <p>
-            Switch to reusable bottles to save plastic waste!
-          </p>
-
-          <div className="tip-progress">
-
-            <div className="tip-fill"></div>
+            </div>
 
           </div>
 
-        </div>
+        )}
 
-        {/* QUESTIONS */}
+        {/* AI RECOMMENDATION */}
 
-        <div className="questions-card">
+        {showRecommendation && (
 
-          <h2>❓ Popular Questions</h2>
+          <div className="popup-overlay">
 
-          <p>What is biodegradable?</p>
-          <p>How to reduce waste?</p>
-          <p>Are your products cruelty-free?</p>
-          <p>How does carbon neutral shipping work?</p>
+            <div className="popup-card">
 
-        </div>
+              <h1>
+                ⚡ AI Smart Recommendation
+              </h1>
 
-        {/* SUPPORT */}
+              <h2>
+                Best Sustainable Choice
+              </h2>
 
-        <div className="support-card">
+              <p>
+                EcoPulse AI recommends using metro transport today.
+              </p>
 
-          <h2>🎧 Need human help?</h2>
+              <button
+                onClick={() =>
+                  setShowRecommendation(false)
+                }
+              >
+                Close
+              </button>
 
-          <p>
-            Connect with our support team.
-          </p>
+            </div>
 
-          <button>
-            Chat with Support
-          </button>
+          </div>
 
-        </div>
+        )}
 
       </div>
 
     </div>
-
-  </div>
-
-)}
-
-      </div>
-    
-    </div>
-    
 
   );
+
 }
-    
 
 export default App;
